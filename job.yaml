@@ -1,0 +1,15 @@
+
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cats-vs-dogs-job
+  namespace: cats-vs-dogs
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      containers:
+        - name: job-container
+          image: busybox:latest
+          command: ["sh", "-c", "echo Kubernetes Job completed successfully"]
+      restartPolicy: Never

@@ -1,0 +1,20 @@
+
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cats-maintenance
+  namespace: cats-vs-dogs
+spec:
+  schedule: "*/5 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: maintenance-task
+              image: busybox:latest
+              command:
+                - "sh"
+                - "-c"
+                - "echo Cats vs Dogs maintenance task executed"
+          restartPolicy: OnFailure
